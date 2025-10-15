@@ -1,0 +1,99 @@
+ /* --------- CSS : style et mise en forme --------- */
+    :root {
+      --bg: #0f172a;          /* ardoise foncé */
+      --panel: #111827;       /* gris bleuté */
+      --text: #e5e7eb;        /* gris très clair */
+      --muted: #9ca3af;       /* gris moyen */
+      --accent: #22c55e;      /* vert */
+      --accent-2: #60a5fa;    /* bleu */
+      --danger: #ef4444;      /* rouge */
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --speed: 200ms;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, #1f2937 0%, var(--bg) 48%), linear-gradient(180deg, #0b1225 0%, var(--bg) 100%);
+    }
+
+    .container { width: min(1000px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(15,23,42,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
+    .links a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    .links a:hover { color: var(--text); }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; padding: 48px 0; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; }
+    p.lead { color: var(--muted); margin: 0 0 14px; line-height: 1.6; }
+    .typewriter { min-height: 1.6em; color: #c7d2fe; }
+
+    .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .col-8 { grid-column: span 8; }
+    .col-4 { grid-column: span 4; }
+
+    .btn {
+      appearance: none; border: 0; cursor: pointer; padding: 10px 14px;
+      border-radius: 12px; font-weight: 600; color: #0b1225;
+      background: linear-gradient(135deg, var(--accent), #3ddc97);
+      box-shadow: 0 6px 18px rgba(34,197,94,0.35);
+      transition: transform var(--speed), filter var(--speed);
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn.secondary { background: linear-gradient(135deg, var(--accent-2), #93c5fd); box-shadow: 0 6px 18px rgba(96,165,250,0.35); }
+
+    /* Astuce (carte dynamique) */
+    .tip-card { position: relative; overflow: hidden; }
+    .tip-title { font-weight: 700; margin-bottom: 6px; }
+    .tip-body { color: #d1d5db; line-height: 1.6; }
+
+    /* Progression */
+    .progress { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .progress > .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 120ms linear; }
+    .counter { font-size: 12px; color: var(--muted); }
+
+    /* Section FAQ (JS pour accordéon) */
+    .faq-item { border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin: 10px 0; overflow: hidden; background: rgba(255,255,255,0.02); }
+    .faq-q { width: 100%; background: transparent; color: var(--text); text-align: left; border: none; padding: 14px 16px; font-weight: 600; cursor: pointer; }
+    .faq-a { height: 0; overflow: hidden; transition: height 220ms ease; padding: 0 16px; }
+    .faq-a.open { padding: 0 16px 14px; }
+
+    /* Petit badge en coin */
+    .badge { position: absolute; top: 12px; right: 12px; font-size: 12px; color: #0b1225; background: #facc15; padding: 4px 8px; border-radius: 999px; font-weight: 700; }
+
+    /* Canvas confettis */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* Apparitions */
+    .fade-in { animation: fade 280ms ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity:1; transform: none; } }
+
+    footer { color: var(--muted); font-size: 13px; padding: 28px 0 48px; text-align: center; }
+    code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 8px; }
+
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .col-8, .col-4 { grid-column: auto; }
+    }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Démo – HTML + CSS + JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><div class="logo" aria-hidden="true"></div> Mini Démo Web</div>
+        <div class="links" aria-label="Navigation">
+          <a href="#demo">Démo</a>
+          <a href="#astuces">Astuces</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO : structure HTML + bouton qui déclenche une animation JS (machine à écrire) -->
+    <section id="demo" class="hero">
+      <div class="card">
+        <h1>HTML structure, CSS style, JS logique ✨</h1>
+        <p class="lead">Cette page montre <strong>le rôle</strong> de chaque couche. Appuie sur le bouton et observe le texte ci‑dessous : l'effet est produit <strong>par JavaScript</strong> (pas seulement du CSS).</p>
+        <p id="typewriter" class="typewriter" aria-live="polite"></p>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button id="btnType" class="btn">Lancer l'effet “machine à écrire”</button>
+          <button id="btnResetType" class="btn secondary">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tip-title">Rappel rapide</div>
+        <ul class="tip-body">
+          <li><strong>HTML</strong> = la <em>structure</em> (titres, paragraphes, boutons, sections).</li>
+          <li><strong>CSS</strong> = la <em>présentation</em> (couleurs, tailles, mise en page, animations simples).</li>
+          <li><strong>JS</strong> = la <em>logique</em> (réactions au clic, calculs, données, animations avancées).</li>
+        </ul>
+        <span class="badge">Aide-mémoire</span>
+      </div>
+    </section>
+
+    <!-- ASTUCES : logique de données + affichage dynamique + barre de progression + confettis JS -->
+    <section id="astuces" class="row" aria-labelledby="h-astuces">
+      <div class="col-8">
+        <div class="card tip-card">
+          <h2 id="h-astuces" style="margin:0 0 12px;">Astuce du jour (dynamique)</h2>
+          <p class="lead">Clique sur <em>Nouvelle astuce</em> pour afficher un conseil au hasard. On évite les répétitions <strong>jusqu’à tout voir</strong>. À la fin : 🎉 confettis JS !</p>
+
+          <div id="tipArea" class="fade-in">
+            <div id="tipTitle" class="tip-title">Prêt ?</div>
+            <p id="tipBody" class="tip-body">Clique sur le bouton pour afficher une astuce.</p>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap: wrap;">
+            <button id="btnNewTip" class="btn">Nouvelle astuce</button>
+            <button id="btnRevealAll" class="btn secondary">Tout afficher (liste)</button>
+          </div>
+
+          <div style="margin-top:16px; display:grid; gap:6px;">
+            <div class="progress" aria-hidden="true"><div id="progressBar" class="bar"></div></div>
+            <div class="counter" id="counter">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="card" id="listCard" hidden>
+          <h3 style="margin-top:0;">Toutes les astuces</h3>
+          <ol id="tipList" style="padding-left: 18px; line-height: 1.7;"></ol>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Pourquoi du JavaScript ici ?</h3>
+          <ul class="tip-body" style="margin:0; padding-left: 18px;">
+            <li>Choisir un élément <em>au hasard</em> dans une liste (données).</li>
+            <li>Éviter de répéter la même astuce (état, logique).</li>
+            <li>Mettre à jour l’interface : texte, compteur, barre de progression.</li>
+            <li>Déclencher une animation <em>programmée</em> (confettis) quand c’est terminé.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ : petit accordéon piloté en JS (toggle de hauteur) -->
+    <section id="faq" style="margin-top:26px;">
+      <div class="card">
+        <h2 style="margin-top:0;">FAQ – HTML / CSS / JS</h2>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Puis-je faire ces animations uniquement en CSS ?</button>
+          <div class="faq-a"><p class="tip-body">Certaines oui (transitions simples). Ici, la machine à écrire, la progression pilotée, et les confettis sont <strong>pilotés par JavaScript</strong> car ils dépendent d’une logique temporelle ou de calculs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Où commence-t-on quand on crée une page ?</button>
+          <div class="faq-a"><p class="tip-body">Commence par le <strong>HTML</strong> (structure), ajoute le <strong>CSS</strong> (style), puis le <strong>JS</strong> (interactions et données).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Comment ajouter ma propre astuce ?</button>
+          <div class="faq-a"><p class="tip-body">Dans le code, repère le tableau <code>TIP_DATA</code> et ajoute un objet <code>{ title, body }</code>. C’est un exercice parfait pour débuter 🎯</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Fait avec ♥ pour montrer la complémentarité de <strong>HTML</strong>, <strong>CSS</strong> et <strong>JavaScript</strong>.
+    </footer>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
